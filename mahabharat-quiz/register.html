@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register | Mahabharat Quiz</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Firebase Core -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+
+    <!-- Firebase Auth -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>🛕 Register</h2>
+
+    <input type="email" id="email" placeholder="Enter Email">
+    <input type="password" id="password" placeholder="Enter Password">
+
+    <button onclick="register()">Register</button>
+
+    <p id="msg"></p>
+    <a href="index.html">Already have account?</a>
+</div>
+
+<script>
+    // 🔥 Your Firebase Config
+    const firebaseConfig = {
+      apiKey: "AIzaSyCvBWNHqu6KQWFsxKdhwDQkDXC5s2rDSio",
+      authDomain: "mahabharat-quiz-a03db.firebaseapp.com",
+      projectId: "mahabharat-quiz-a03db",
+      storageBucket: "mahabharat-quiz-a03db.firebasestorage.app",
+      messagingSenderId: "1073522486582",
+      appId: "1:1073522486582:web:b5fbf25d18ab381c0d5797"
+    };
+
+    // Initialize Firebase
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+
+    // 🛕 Register Function
+    function register(){
+
+        const emailValue = document.getElementById("email").value;
+        const passwordValue = document.getElementById("password").value;
+
+        auth.createUserWithEmailAndPassword(emailValue, passwordValue)
+        .then((userCredential)=>{
+
+            const user = userCredential.user;
+
+            // Send Email Verification
+            user.sendEmailVerification().then(()=>{
+                document.getElementById("msg").innerHTML =
+                "✅ Verification email sent! Please check your email.";
+            });
+
+        })
+        .catch((error)=>{
+            document.getElementById("msg").innerHTML = error.message;
+        });
+    }
+</script>
+
+</body>
+</html>

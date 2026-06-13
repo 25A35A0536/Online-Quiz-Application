@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login | Mahabharat Quiz</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Firebase CDN (Load FIRST) -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>⚔ Mahabharat Quiz ⚔</h2>
+
+    <input type="email" id="email" placeholder="Enter Email">
+    <input type="password" id="password" placeholder="Enter Password">
+
+    <button onclick="login()">Login</button>
+    <button onclick="googleLogin()">Continue with Google</button>
+
+    <p id="msg"></p>
+    <a href="register.html">Create account</a>
+</div>
+
+<script>
+    // 🔥 Firebase Configuration
+    const firebaseConfig = {
+      apiKey: "AIzaSyCvBWNHqu6KQWFsxKdhwDQkDXC5s2rDSio",
+      authDomain: "mahabharat-quiz-a03db.firebaseapp.com",
+      projectId: "mahabharat-quiz-a03db",
+      storageBucket: "mahabharat-quiz-a03db.firebasestorage.app",
+      messagingSenderId: "1073522486582",
+      appId: "1:1073522486582:web:b5fbf25d18ab381c0d5797"
+    };
+
+    // Initialize Firebase
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+
+    // Login Function
+    function login(){
+        const emailValue = document.getElementById("email").value;
+        const passwordValue = document.getElementById("password").value;
+
+        auth.signInWithEmailAndPassword(emailValue, passwordValue)
+        .then(function(userCredential){
+
+            if(userCredential.user.emailVerified){
+                window.location.href = "language.html";
+            } else {
+                document.getElementById("msg").innerHTML =
+                "⚠ Please verify your email first!";
+            }
+
+        })
+        .catch(function(error){
+            document.getElementById("msg").innerHTML = error.message;
+        });
+    }
+
+    // Google Login
+   function googleLogin(){
+
+let provider = new firebase.auth.GoogleAuthProvider();
+
+auth.signInWithPopup(provider)
+.then((result)=>{
+    window.location="language.html";
+})
+.catch((error)=>{
+    alert(error.message);
+});
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mahabharat Quiz</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<!-- =========================
+SOUNDS
+========================= -->
+
+<audio id="correctSound"
+src="sounds/correct.mp3"></audio>
+
+<audio id="wrongSound"
+src="sounds/wrong.mp3"></audio>
+
+<audio id="bgMusic"
+src="sounds/flute.mp3"
+
+loop>
+</audio>
+
+<body>
+
+<div class="container">
+    <button onclick="toggleMusic()" id="musicBtn">
+
+🎵 Music ON
+
+</button>
+
+    <img id="levelImage" width="250">
+
+    <h4 id="progress"></h4>
+
+    <h3 id="question"></h3>
+
+    <div id="options"></div>
+
+    <button onclick="next()">Next</button>
+
+</div>
+
+<script src="questions.js"></script>
+
+<script>
+
+// ===============================
+// GET LEVEL & LANGUAGE
+// ===============================
+
+let selectedLevel = localStorage.getItem("level");
+
+let selectedLanguage =
+localStorage.getItem("lang") || "en";
+
+
+// ===============================
+// VALIDATION
+// ===============================
+
+if(!selectedLevel){
+
+    alert("Please select level properly!");
+
+    window.location = "levels.html";
+}
+
+
+// ===============================
+// GET LEVEL DATA
+// ===============================
+
+let levelKey = "level" + selectedLevel;
+
+let levelData = questionsData[levelKey];
+
+if(!levelData){
+
+    alert("Level not found!");
+
+    window.location = "levels.html";
+}
+
+
+// ===============================
+// SET IMAGE
+// ===============================
+
+document.getElementById("levelImage").src =
+levelData.image;
+
+
+// ===============================
+// QUESTIONS ARRAY
+// ===============================
+
+let questions = levelData.questions;
+
+if(!questions || questions.length === 0){
+
+    alert("Questions not available!");
+
+    window.location = "levels.html";
+}
+
+
+// ===============================
+// VARIABLES
+// ===============================
+
+let current = 0;
+
+let score = 0;
+
+let answered = false;
+
+let musicPlaying = false;
+
+
+// ===============================
+// MUSIC TOGGLE
+// ===============================
+
+function toggleMusic(){
+
+    let music =
+    document.getElementById("bgMusic");
+
+    let btn =
+    document.getElementById("musicBtn");
+
+
+    if(musicPlaying){
+
+        music.pause();
+
+        music.currentTime = 0;
+
+        btn.innerText =
+        "🎵 Music ON";
+
+        musicPlaying = false;
+
+    }else{
+
+        music.play();
+
+        btn.innerText =
+        "🔇 Music OFF";
+
+        musicPlaying = true;
+    }
+}
+
+
+// ===============================
+// LOAD QUESTION
+// ===============================
+
+function loadQuestion(){
+
+    answered = false;
+
+
+    // QUIZ FINISHED
+
+    if(current >= questions.length){
+
+        finishQuiz();
+
+        return;
+    }
+
+
+    // CURRENT QUESTION
+
+    let q = questions[current];
+
+
+    // SELECTED LANGUAGE
+
+    let langData = q[selectedLanguage];
+
+
+    // BACKUP ENGLISH
+
+    if(!langData){
+
+        langData = q["en"];
+    }
+
+
+    // ===============================
+    // PROGRESS
+    // ===============================
+
+    document.getElementById("progress").innerText =
+
+    "Question " + (current + 1) +
+
+    " of " + questions.length;
+
+
+    // ===============================
+    // QUESTION
+    // ===============================
+
+    document.getElementById("question").innerText =
+
+    langData.question;
+
+
+    // ===============================
+    // OPTIONS
+    // ===============================
+
+    let optionsDiv =
+    document.getElementById("options");
+
+    optionsDiv.innerHTML = "";
+
+
+    // ===============================
+    // SHUFFLE OPTIONS
+    // ===============================
+
+    let shuffledOptions =
+
+    langData.options.map((opt,index)=>({
+
+        text: opt,
+
+        originalIndex: index
+    }));
+
+
+    // RANDOM SHUFFLE
+
+    shuffledOptions.sort(() => Math.random() - 0.5);
+
+
+    // ===============================
+    // DISPLAY OPTIONS
+    // ===============================
+
+    shuffledOptions.forEach((optObj)=>{
+
+        let btn =
+        document.createElement("button");
+
+        btn.innerText = optObj.text;
+
+        btn.className = "option-btn";
+
+
+        btn.onclick = function(){
+
+            if(answered) return;
+
+            answered = true;
+
+
+            // CORRECT ANSWER
+
+            if(optObj.originalIndex === q.answer){
+
+                btn.classList.add("correct");
+
+                score++;
+
+                document
+                .getElementById("correctSound")
+                .play();
+
+            }else{
+
+                btn.classList.add("wrong");
+
+                document
+                .getElementById("wrongSound")
+                .play();
+
+
+                // SHOW CORRECT OPTION
+
+                let allBtns =
+                document.querySelectorAll(".option-btn");
+
+
+                allBtns.forEach((b)=>{
+
+                    if(
+                        b.innerText ===
+                        langData.options[q.answer]
+                    ){
+
+                        b.classList.add("correct");
+                    }
+                });
+            }
+        };
+
+        optionsDiv.appendChild(btn);
+
+    });
+
+}
+
+
+// ===============================
+// NEXT BUTTON
+// ===============================
+
+function next(){
+
+    if(!answered){
+
+        alert("Please select an option first!");
+
+        return;
+    }
+
+    current++;
+
+    loadQuestion();
+}
+
+
+// ===============================
+// FINISH QUIZ
+// ===============================
+
+function finishQuiz(){
+
+    localStorage.setItem("score", score);
+
+    localStorage.setItem("total", questions.length);
+
+
+    // =========================
+    // SAVE COMPLETED LEVEL
+    // =========================
+
+    let completedLevels =
+
+    JSON.parse(
+        localStorage.getItem("completedLevels")
+    ) || [];
+
+
+    // ADD LEVEL IF NOT EXISTS
+
+    if(!completedLevels.includes(selectedLevel)){
+
+        completedLevels.push(selectedLevel);
+    }
+
+
+    localStorage.setItem(
+
+        "completedLevels",
+
+        JSON.stringify(completedLevels)
+    );
+
+
+    window.location = "result.html";
+}
+
+
+// ===============================
+// START QUIZ
+// ===============================
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>

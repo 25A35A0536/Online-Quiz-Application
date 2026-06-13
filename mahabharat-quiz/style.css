@@ -1,0 +1,170 @@
+body {
+    margin: 0;
+    font-family: 'Georgia', serif;
+    background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+    color: gold;
+    text-align: center;
+}
+
+.container {
+    margin: 50px auto;
+    width: 400px;
+    background: #111827;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px gold;
+    animation: fade 1s ease-in;
+}
+
+input, select {
+    width: 90%;
+    padding: 10px;
+    margin: 10px;
+    border-radius: 8px;
+    border: none;
+}
+
+button {
+    width: 95%;
+    padding: 12px;
+    margin: 8px;
+    border-radius: 8px;
+    border: none;
+    background: gold;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+    background: #ffcc00;
+}
+
+.option-btn {
+    background: #1f2937;
+    color: white;
+}
+
+.correct {
+    background: green !important;
+}
+
+.wrong {
+    background: red !important;
+}
+
+@keyframes fade {
+    from {opacity:0;}
+    to {opacity:1;}
+}
+/* =========================
+BUTTON ANIMATIONS
+========================= */
+
+button{
+
+transition: 0.3s;
+
+}
+
+button:hover{
+
+transform: scale(1.05);
+
+}
+
+button:active{
+
+transform: scale(0.95);
+
+}
+/* =========================
+MOBILE RESPONSIVE DESIGN
+========================= */
+
+body{
+
+margin: 0;
+
+padding: 0;
+}
+
+
+.container{
+
+width: 90%;
+
+max-width: 500px;
+
+margin: 20px auto;
+
+padding: 20px;
+
+box-sizing: border-box;
+}
+
+
+button{
+
+width: 100%;
+
+padding: 12px;
+
+margin-top: 10px;
+
+font-size: 18px;
+
+border-radius: 10px;
+
+box-sizing: border-box;
+}
+
+
+img{
+
+max-width: 100%;
+
+height: auto;
+
+border-radius: 10px;
+}
+
+
+h2,h3,h4{
+
+word-wrap: break-word;
+}
+
+
+/* =========================
+SMALL MOBILE DEVICES
+========================= */
+
+@media(max-width:600px){
+
+    .container{
+
+        width: 95%;
+
+        padding: 15px;
+    }
+
+    button{
+
+        font-size: 16px;
+
+        padding: 10px;
+    }
+
+    h2{
+
+        font-size: 24px;
+    }
+
+    h3{
+
+        font-size: 20px;
+    }
+
+}

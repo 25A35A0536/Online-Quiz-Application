@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Select Language</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        body{
+            background: linear-gradient(to right,#0f2027,#203a43,#2c5364);
+            font-family: Georgia, serif;
+            color: gold;
+            text-align: center;
+        }
+
+        .container{
+            width: 400px;
+            margin: 100px auto;
+            background: #111827;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 0 15px gold;
+        }
+
+        select{
+            width: 100%;
+            padding: 10px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border: none;
+            font-size: 16px;
+        }
+
+        button{
+            width: 100%;
+            padding: 10px;
+            background: gold;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover{
+            background: orange;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>🌐 Select Language</h2>
+
+    <select id="lang">
+
+        <option value="">-- Select Language --</option>
+
+        <option value="en">English</option>
+
+        <option value="te">తెలుగు</option>
+
+        <option value="hi">हिन्दी</option>
+
+        <option value="ta">தமிழ்</option>
+
+        <option value="kn">ಕನ್ನಡ</option>
+
+        <option value="ml">മലയാളം</option>
+
+    </select>
+
+    <button onclick="startQuiz()">
+        Start Quiz
+    </button>
+
+</div>
+
+
+<script>
+
+function startQuiz(){
+
+    let lang =
+    document.getElementById("lang").value;
+
+    if(lang === ""){
+
+        alert("Please select a language!");
+
+        return;
+    }
+
+    // SAVE LANGUAGE
+    localStorage.setItem("lang", lang);
+
+    // OPTIONAL
+    console.log("Selected Language:", lang);
+
+    // GO TO LEVELS PAGE
+    window.location = "levels.html";
+}
+
+</script>
+
+</body>
+</html>

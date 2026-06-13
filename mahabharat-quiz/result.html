@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Result</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+<h2>Quiz Result</h2>
+<h3 id="result"></h3>
+<button onclick="back()">Back to Levels</button>
+</div>
+
+<script>
+let score=localStorage.getItem("score");
+let total=localStorage.getItem("total");
+result.innerHTML="Score: "+score+" / "+total+
+"<br>Correct: "+score+
+"<br>Wrong: "+(total-score);
+
+function back(){
+window.location="levels.html";
+}
+</script>
+
+</body>
+</html>
